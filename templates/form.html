@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algerian Forest Fire Data Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #006400;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #228B22;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Algerian Forest Fire Data Input</h2>
+
+  <form action="{{ url_for('predict')}}" method="POST">
+
+    <label for="temperature">Temperature (°C):</label>
+    <input type="number" step="0.1" id="temperature" name="Temperature" required>
+
+    <label for="rh">Relative Humidity (%):</label>
+    <input type="number" step="1" id="rh" name="RH" required>
+
+    <label for="ws">Wind Speed (km/h):</label>
+    <input type="number" step="0.1" id="ws" name="Ws" required>
+
+    <label for="rain">Rain (mm):</label>
+    <input type="number" step="0.1" id="rain" name="Rain" required>
+
+    <label for="ffmc">FFMC (Fine Fuel Moisture Code):</label>
+    <input type="number" step="0.1" id="ffmc" name="FFMC" required>
+
+    <label for="dmc">DMC (Duff Moisture Code):</label>
+    <input type="number" step="0.1" id="dmc" name="DMC" required>
+
+    <label for="isi">ISI (Initial Spread Index):</label>
+    <input type="number" step="0.1" id="isi" name="ISI" required>
+
+    <label for="classes">Fire Class:</label>
+    <select id="classes" name="Classes" required>
+      <option value="">-- Select Class --</option>
+      <option value="1">Fire</option>
+      <option value="0">Not Fire</option>
+    </select>
+
+    <label for="region">Region:</label>
+    <select id="region" name="Region" required>
+      <option value="">-- Select Region --</option>
+      <option value="0">Bejaia</option>
+      <option value="1">Sidi Bel-Abbes</option>
+      <!-- Add more regions if needed -->
+    </select>
+
+    <button type="submit">Submit</button>
+
+  </form>
+   <h2>
+    FWI PREDICTION: {{result}}
+   </h2>
+</body>
+</html>
